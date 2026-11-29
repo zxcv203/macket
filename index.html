@@ -670,7 +670,7 @@
   .br-errors ul { margin: 6px 0 0 0; padding-right: 20px; }
   @media (max-width: 780px) { .br-page table.data-tbl { min-width: 0; } }
 
-  /* ===== تقرير استخدام كارت التشغيل ===== */
+  /* ===== تقرير عدادات مسبق الدفع (استخدام كارت التشغيل) ===== */
   .cr-page input[type=date], .cr-page select.dd { min-width: 160px; }
   .cr-page .filter-item select.dd { padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 7px; font-size: 14px; background: #fff; }
   .cr-actions { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -811,13 +811,13 @@
 
     <div class="nav-group">
       <button class="nav-head" data-group="report-log" onclick="rlOpen()">
-        <span>تقرير عدادات مسبق الدفع</span>
+        <span>سجل وبحث البلاغات</span>
       </button>
     </div>
 
     <div class="nav-group">
       <button class="nav-head" data-group="card-report" onclick="showPage('card-report')">
-        <span>تقرير استخدام كارت التشغيل</span>
+        <span>تقرير عدادات مسبق الدفع</span>
       </button>
     </div>
 
@@ -978,9 +978,9 @@
       </form>
     </div>
 
-    <!-- ============ تقرير عدادات مسبق الدفع (سجل البلاغات) ============ -->
+    <!-- ============ سجل وبحث البلاغات ============ -->
     <div data-pageview="report-log" class="rl-page" style="display:none;">
-      <div class="page-head"><h1>تقرير عدادات مسبق الدفع</h1></div>
+      <div class="page-head"><h1>سجل وبحث البلاغات</h1></div>
       <div class="panel no-print">
         <div class="filter-bar">
           <div class="filter-item rl-search"><label for="rl-q">بحث بالـ CRN</label><input type="text" id="rl-q" inputmode="numeric" maxlength="18" placeholder="اكتب الرقم كله أو جزء منه" oninput="rlSearchInput(this)"></div>
@@ -993,9 +993,9 @@
       </div>
     </div>
 
-    <!-- ============ تقرير استخدام كارت التشغيل ============ -->
+    <!-- ============ تقرير عدادات مسبق الدفع (استخدام كارت التشغيل) ============ -->
     <div data-pageview="card-report" class="cr-page" style="display:none;">
-      <div class="page-head"><h1>تقرير استخدام كارت التشغيل</h1></div>
+      <div class="page-head"><h1>تقرير عدادات مسبق الدفع</h1></div>
 
       <div class="panel no-print">
         <div class="filter-bar">
@@ -1763,8 +1763,8 @@
 const pageMeta = {
   'home': {group:'home', crumb:'', title:'الرئيسية'},
   'report-entry': {group:'report-entry', crumb:'', title:'تسجيل بلاغات'},
-  'report-log': {group:'report-log', crumb:'', title:'تقرير عدادات مسبق الدفع'},
-  'card-report': {group:'card-report', crumb:'', title:'تقرير استخدام كارت التشغيل'},
+  'report-log': {group:'report-log', crumb:'', title:'سجل وبحث البلاغات'},
+  'card-report': {group:'card-report', crumb:'', title:'تقرير عدادات مسبق الدفع'},
   'type-report': {group:'type-report', crumb:'', title:'تقرير أنواع البلاغات'},
   'facility-entry': {group:'facility', crumb:'صيانة وقائية', title:'تسجيل حالة'},
   'facility-report': {group:'facility', crumb:'صيانة وقائية', title:'تقرير'},
@@ -2839,7 +2839,7 @@ function rlExport(){
   const xml = line(1, rlColumns.map(c => c[0]), 2) + rows.map((r,k) => line(k+2, rlColumns.map(c => c[1](r) ?? ''), 0)).join('');
   const body = `<sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` +
     `<sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="${rlColumns.length}" width="22" customWidth="1"/></cols><sheetData>${xml}</sheetData>`;
-  xlDownload(body, 'البلاغات', `تقرير عدادات مسبق الدفع ${rlToday()}.xlsx`);
+  xlDownload(body, 'البلاغات', `سجل وبحث البلاغات ${rlToday()}.xlsx`);
 }
 
 /* ---- طباعة أمر شغل الطوارئ بشكل ورقة FP-36-02 ---- */
@@ -2928,7 +2928,7 @@ window.addEventListener('afterprint', () => {
   if(woOldTitle !== null){ document.title = woOldTitle; woOldTitle = null; }
 });
 
-/* ============ تقرير استخدام كارت التشغيل (بيانات توضيحية) ============ */
+/* ============ تقرير عدادات مسبق الدفع (بيانات توضيحية) ============ */
 const crGovNames = {'1':'القاهرة', '11':'القليوبية'};
 const crDataFrom = '2026-01-01', crDataTo = '2026-12-31';
 /* نفس بنود "استخدام كارت التشغيل" في صفحة تسجيل البلاغات */
@@ -3061,7 +3061,7 @@ function crExport(){
     `<cols><col min="1" max="${items.length+1}" width="10.5" customWidth="1"/><col min="${items.length+2}" max="${items.length+3}" width="20" customWidth="1"/></cols>` +
     `<sheetData>${xml}</sheetData><mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>` +
     `<pageMargins left="0.3" right="0.3" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/>`;
-  xlDownload(body, 'استخدام كارت التشغيل', `تقرير استخدام كارت التشغيل ${from} - ${to}.xlsx`, true);
+  xlDownload(body, 'عدادات مسبق الدفع', `تقرير عدادات مسبق الدفع ${from} - ${to}.xlsx`, true);
 }
 const xlCol = i => (i >= 26 ? xlCol(Math.floor(i/26) - 1) : '') + String.fromCharCode(65 + i % 26);
 const xlEsc = v => String(v).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');

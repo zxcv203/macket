@@ -949,6 +949,7 @@
         <div class="sec-title">تقرير الأعمال</div>
         <div class="form-grid">
           <div class="f-item"><label>وقت الوصول <span class="br-req">*</span></label><input type="datetime-local" id="br-arrival" data-req ></div>
+          <div class="f-item"><label>القائم بالأعمال <span class="br-req">*</span></label><input type="text" id="br-worker" data-req ></div>
           <div class="f-item full"><label>الأعمال المنفذة (يمكن اختيار أكثر من بند) <span class="br-req">*</span></label><div class="parts-box" id="br-works"><label class="part-check"><input type="checkbox" value="معالجة تسريب غاز"> معالجة تسريب غاز</label><label class="part-check"><input type="checkbox" value="معالجة ضعف أو زيادة أو انقطاع الضغط"> معالجة ضعف أو زيادة أو انقطاع الضغط</label><label class="part-check"><input type="checkbox" value="تأمين بلاغ حادث كسر بالتركيبات الخارجي"> تأمين بلاغ حادث كسر بالتركيبات الخارجي</label><label class="part-check"><input type="checkbox" value="تأمين بلاغ حادث كسر بالشبكات الأرضية"> تأمين بلاغ حادث كسر بالشبكات الأرضية</label><label class="part-check"><input type="checkbox" value="تأمين حالات الكوارث (انفجار - حريق - انهيار - سيول)"> تأمين حالات الكوارث (انفجار - حريق - انهيار - سيول)</label><label class="part-check"><input type="checkbox" value="تأمين أجهزة"> تأمين أجهزة</label><label class="part-check"><input type="checkbox" value="متابعة طارئة للمرافق"> متابعة طارئة للمرافق</label><label class="part-check"><input type="checkbox" value="عدم اختصاص / اشتباه تسريب"> عدم اختصاص / اشتباه تسريب</label><label class="part-check"><input type="checkbox" value="أعمال أخرى" id="br-other-chk" onchange="brToggleOther()"> أعمال أخرى</label></div></div>
           <div class="f-item full" id="br-other-wrap" style="display:none;"><label>اكتب الأعمال الأخرى <span class="br-req">*</span></label><input type="text" id="br-other" data-req></div>
         </div>
@@ -2605,6 +2606,17 @@ function brToggleMeter(){
   const show = brEl('br-type').value === brCodedType;
   brEl('br-meter').style.display = show ? 'block' : 'none';
   if(!show){ brEl('br-code').value = ''; brEl('br-card').value = ''; brShowMeaning(); }
+  brToggleLeak();
+}
+/* اختبار الصلاحية إجباري مع أنواع بلاغ التسريب بس */
+function brToggleLeak(){
+  const leak = brEl('br-type').value.includes('تسريب');
+  ['br-p1','br-p2','br-p3'].forEach(id => {
+    const el = brEl(id), star = el.closest('.f-item').querySelector('.br-req');
+    el.toggleAttribute('data-req', leak);
+    star.style.display = leak ? '' : 'none';
+    if(!leak) el.classList.remove('br-invalid');
+  });
 }
 function brShowMeaning(){ brEl('br-code-meaning').textContent = brCodeMeaning[brEl('br-code').value] || '—'; }
 function brToggleOther(){
@@ -2672,7 +2684,7 @@ function rlSamples(){
   const make = (id, date, area, sector, bld, apt, name, type, priority, works, extra) => Object.assign({
     id, created:date, sample:true, user:'مستخدم تجريبي', gov:'11', area, sector, block:'01', building:bld, apt,
     crn:'11'+area+sector+'01'+bld+apt, place: area === '25' ? 'القلج' : 'الجبل الأصفر',
-    name, phone:'0100000000'+id.slice(-1), clientAddress:'عنوان عميل تجريبي', received:date+'T09:15', type, priority,
+    name, phone:'0100000000'+id.slice(-1), clientAddress:'عنوان عميل تجريبي', received:date+'T09:15', type, priority, worker:'فني تجريبي',
     desc:'وصف تجريبي للبلاغ', code:'', card:'', arrival:date+'T09:45', works, other:'',
     p1:'200', p2:'200', p3:'0', unit:'mbar', materials:[], meterNo:'', notes:'', action:'الاصلاح عن طريق الطوارئ', end:date+'T10:30'
   }, extra);
@@ -2706,7 +2718,7 @@ function rlWrite(list){
 /* ---- صفحة التسجيل: تجميع وتفريغ وتعديل ---- */
 const brFields = {gov:'gov', area:'area', sector:'sector', block:'block', building:'building', apt:'apt', name:'name', phone:'phone',
   clientAddress:'client-address', received:'received', type:'type', priority:'priority', desc:'desc',
-  code:'code', card:'card', arrival:'arrival', other:'other', p1:'p1', p2:'p2', p3:'p3', meterNo:'meter-no', notes:'notes', action:'action', end:'end'};
+  code:'code', card:'card', arrival:'arrival', worker:'worker', other:'other', p1:'p1', p2:'p2', p3:'p3', meterNo:'meter-no', notes:'notes', action:'action', end:'end'};
 function brCollect(){
   ['gov','area','sector','block','building','apt'].forEach(k => brPad(brEl('br-'+k)));
   brLoss();
@@ -2746,7 +2758,7 @@ function rlEdit(id){
   brEl('br-works').querySelectorAll('input').forEach(c => c.checked = r.works.includes(c.value));
   brEl('br-other-wrap').style.display = brEl('br-other-chk').checked ? 'block' : 'none';
   brEl('br-meter').style.display = r.type === brCodedType ? 'block' : 'none';
-  brShowMeaning(); brRefresh(); brLoss();
+  brShowMeaning(); brRefresh(); brLoss(); brToggleLeak();
   brEl('br-materials').innerHTML = '';
   for(let i = 0; i < Math.max(3, r.materials.length); i++){
     brAddMaterial();
@@ -2823,7 +2835,7 @@ const rlColumns = [
   ['اسم العميل', r=>r.name], ['رقم هاتف العميل', r=>r.phone], ['عنوان العميل', r=>r.clientAddress],
   ['وقت تلقي البلاغ', r=>rlDateTime(r.received)], ['نوع البلاغ', r=>r.type], ['أولوية البلاغ', r=>r.priority], ['وصف البلاغ', r=>r.desc],
   ['كود خطأ العداد', r=>r.code], ['معنى الكود', r=>brCodeMeaning[r.code] || ''], ['استخدام كارت التشغيل', r=>r.card],
-  ['وقت الوصول', r=>rlDateTime(r.arrival)], ['الأعمال المنفذة', r=>r.works.join('، ')], ['أعمال أخرى', r=>r.other],
+  ['وقت الوصول', r=>rlDateTime(r.arrival)], ['القائم بالأعمال', r=>r.worker || ''], ['الأعمال المنفذة', r=>r.works.join('، ')], ['أعمال أخرى', r=>r.other],
   ['الضغط الابتدائي (مللي بار)', r=>rlNum(r.p1)], ['الضغط بعد دقيقتين (مللي بار)', r=>rlNum(r.p2)], ['الفقد في الضغط (مللي بار)', r=>rlNum(r.p3)],
   ['الخامات والكمية', r=>r.materials.map(m => m.q ? `${m.n} × ${m.q}` : m.n).join('، ')], ['رقم العداد', r=>r.meterNo],
   ['ملاحظات', r=>r.notes], ['الإجراء المتخذ', r=>r.action], ['وقت انتهاء البلاغ', r=>rlDateTime(r.end)], ['بيان تجريبي', r=>r.sample ? 'نعم' : ''],
@@ -2872,7 +2884,7 @@ function woHtml(r){
       ${line('موقع', r.place)}${line('موضوع البلاغ', r.type)}
       ${line('اسم العميل', r.name)}${line('الرقم الكودى', rlCrn(r.crn), true)}
       ${line('العنوان', r.clientAddress)}${line('تليفون', r.phone)}
-      ${line('ملتقى البلاغ بالغرفة', r.user)}${line('القائم بالأعمال', '')}
+      ${line('ملتقى البلاغ بالغرفة', r.user)}${line('القائم بالأعمال', r.worker || '')}
     </div>
     <table>
       <colgroup><col style="width:12%"><col style="width:15%"><col style="width:19%"><col style="width:15%"><col style="width:25%"><col style="width:14%"></colgroup>

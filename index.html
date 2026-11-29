@@ -936,7 +936,6 @@
           <div class="f-item"><label>وقت تلقي البلاغ <span class="br-req">*</span></label><input type="datetime-local" id="br-received" data-req ></div>
           <div class="f-item"><label>نوع البلاغ <span class="br-req">*</span></label><select data-req class="dd" id="br-type" onchange="brToggleMeter()"><option value="">اختر...</option><option value="إعادة تشغيل">إعادة تشغيل</option><option value="بلاغ إشتباه تسريب">بلاغ إشتباه تسريب</option><option value="بلاغ إنهيار ارضي">بلاغ إنهيار ارضي</option><option value="بلاغ إنهيار عقار أو جزء منه">بلاغ إنهيار عقار أو جزء منه</option><option value="بلاغ تأمين شقة أو عقار">بلاغ تأمين شقة أو عقار</option><option value="بلاغ تأمين شقة أو عقار للعبث">بلاغ تأمين شقة أو عقار للعبث</option><option value="بلاغ تسريب ( أعطال ) داخل أجهزة">بلاغ تسريب ( أعطال ) داخل أجهزة</option><option value="بلاغ تسريب (أعطال) داخل أجهزة (محولة حديثا )">بلاغ تسريب (أعطال) داخل أجهزة (محولة حديثا )</option><option value="بلاغ تسريب من الشبكة الأرضية">بلاغ تسريب من الشبكة الأرضية</option><option value="بلاغ تسريب من تركيبات داخلية / خارجية">بلاغ تسريب من تركيبات داخلية / خارجية</option><option value="بلاغ تسريب من دخلات أجهزة">بلاغ تسريب من دخلات أجهزة</option><option value="بلاغ تسريب من فرعة الخدمة">بلاغ تسريب من فرعة الخدمة</option><option value="بلاغ حريق بسبب الغاز">بلاغ حريق بسبب الغاز</option><option value="بلاغ حريق بغير سبب الغاز">بلاغ حريق بغير سبب الغاز</option><option value="بلاغ رائحة عادم">بلاغ رائحة عادم</option><option value="بلاغ عدم إختصاص">بلاغ عدم إختصاص</option><option value="بلاغ عطل عداد( كودي)">بلاغ عطل عداد( كودي)</option><option value="بلاغ عطل عداد( ميكانيكي)">بلاغ عطل عداد( ميكانيكي)</option><option value="بلاغ عطل منظم منزلي / ضعف غاز">بلاغ عطل منظم منزلي / ضعف غاز</option><option value="بلاغ كبار عملاء (صناعي / تجاري )">بلاغ كبار عملاء (صناعي / تجاري )</option><option value="بلاغ كسر الشبكة الأرضية">بلاغ كسر الشبكة الأرضية</option><option value="بلاغ كسر خط خدمة خارجي">بلاغ كسر خط خدمة خارجي</option><option value="بلاغ كسر فرعة خدمة (شبكات)">بلاغ كسر فرعة خدمة (شبكات)</option><option value="بلاغ ماس كهربي">بلاغ ماس كهربي</option><option value="بلاغ متنوع">بلاغ متنوع</option><option value="بلاغ وهمي">بلاغ وهمي</option><option value="عطل منظم محوري">عطل منظم محوري</option><option value="رافض تأمين">رافض تأمين</option></select></div>
           <div class="f-item"><label>أولوية البلاغ <span class="br-req">*</span></label><select data-req class="dd" id="br-priority" ><option value="">اختر...</option><option value="درجة أولى">درجة أولى</option><option value="درجة ثانية">درجة ثانية</option><option value="درجة ثالثة">درجة ثالثة</option></select></div>
-          <div class="f-item full"><label>عنوان البلاغ <span class="br-req">*</span></label><input type="text" id="br-address" data-req ></div>
           <div class="f-item full"><label>وصف البلاغ</label><textarea id="br-desc"></textarea></div>
         </div>
         <div id="br-meter" style="display:none;">
@@ -2674,7 +2673,7 @@ function rlSamples(){
     id, created:date, sample:true, user:'مستخدم تجريبي', gov:'11', area, sector, block:'01', building:bld, apt,
     crn:'11'+area+sector+'01'+bld+apt, place: area === '25' ? 'القلج' : 'الجبل الأصفر',
     name, phone:'0100000000'+id.slice(-1), clientAddress:'عنوان عميل تجريبي', received:date+'T09:15', type, priority,
-    address:'عنوان بلاغ تجريبي', desc:'وصف تجريبي للبلاغ', code:'', card:'', arrival:date+'T09:45', works, other:'',
+    desc:'وصف تجريبي للبلاغ', code:'', card:'', arrival:date+'T09:45', works, other:'',
     p1:'200', p2:'200', p3:'0', unit:'mbar', materials:[], meterNo:'', notes:'', action:'الاصلاح عن طريق الطوارئ', end:date+'T10:30'
   }, extra);
   return [
@@ -2706,7 +2705,7 @@ function rlWrite(list){
 
 /* ---- صفحة التسجيل: تجميع وتفريغ وتعديل ---- */
 const brFields = {gov:'gov', area:'area', sector:'sector', block:'block', building:'building', apt:'apt', name:'name', phone:'phone',
-  clientAddress:'client-address', received:'received', type:'type', priority:'priority', address:'address', desc:'desc',
+  clientAddress:'client-address', received:'received', type:'type', priority:'priority', desc:'desc',
   code:'code', card:'card', arrival:'arrival', other:'other', p1:'p1', p2:'p2', p3:'p3', meterNo:'meter-no', notes:'notes', action:'action', end:'end'};
 function brCollect(){
   ['gov','area','sector','block','building','apt'].forEach(k => brPad(brEl('br-'+k)));
@@ -2822,7 +2821,7 @@ const rlColumns = [
   ['رقم البلاغ', r=>r.id], ['تاريخ التسجيل', r=>fmtDate(r.created)], ['اسم المستخدم', r=>r.user], ['CRN', r=>r.crn],
   ['محافظة', r=>r.gov], ['منطقة', r=>r.area], ['اسم المنطقة', r=>r.place], ['قطاع', r=>r.sector], ['بلوك', r=>r.block], ['مبنى', r=>r.building], ['شقة', r=>r.apt],
   ['اسم العميل', r=>r.name], ['رقم هاتف العميل', r=>r.phone], ['عنوان العميل', r=>r.clientAddress],
-  ['وقت تلقي البلاغ', r=>rlDateTime(r.received)], ['نوع البلاغ', r=>r.type], ['أولوية البلاغ', r=>r.priority], ['عنوان البلاغ', r=>r.address], ['وصف البلاغ', r=>r.desc],
+  ['وقت تلقي البلاغ', r=>rlDateTime(r.received)], ['نوع البلاغ', r=>r.type], ['أولوية البلاغ', r=>r.priority], ['وصف البلاغ', r=>r.desc],
   ['كود خطأ العداد', r=>r.code], ['معنى الكود', r=>brCodeMeaning[r.code] || ''], ['استخدام كارت التشغيل', r=>r.card],
   ['وقت الوصول', r=>rlDateTime(r.arrival)], ['الأعمال المنفذة', r=>r.works.join('، ')], ['أعمال أخرى', r=>r.other],
   ['الضغط الابتدائي (مللي بار)', r=>rlNum(r.p1)], ['الضغط بعد دقيقتين (مللي بار)', r=>rlNum(r.p2)], ['الفقد في الضغط (مللي بار)', r=>rlNum(r.p3)],
@@ -2872,7 +2871,7 @@ function woHtml(r){
     <div class="wo-info">
       ${line('موقع', r.place)}${line('موضوع البلاغ', r.type)}
       ${line('اسم العميل', r.name)}${line('الرقم الكودى', rlCrn(r.crn), true)}
-      ${line('العنوان', r.address)}${line('تليفون', r.phone)}
+      ${line('العنوان', r.clientAddress)}${line('تليفون', r.phone)}
       ${line('ملتقى البلاغ بالغرفة', r.user)}${line('القائم بالأعمال', '')}
     </div>
     <table>

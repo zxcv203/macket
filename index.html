@@ -714,12 +714,13 @@
   .rl-search input { width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 7px; font-size: 14px; }
   .rl-count { margin: 0 0 10px 0; font-size: 12.5px; color: var(--ink-soft); }
   .rl-wrap { overflow-x: auto; }
-  table.rl-tbl { width: 100%; min-width: 880px; border-collapse: collapse; font-size: 12.5px; }
+  table.rl-tbl { width: 100%; min-width: 1000px; border-collapse: collapse; font-size: 12.5px; }
   table.rl-tbl th { background: var(--navy); color: #EAF1F0; padding: 9px 6px; text-align: right; font-size: 12px; }
   table.rl-tbl td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
   table.rl-tbl tbody tr:nth-child(even) td { background: var(--row-alt); }
   .rl-search input { direction: ltr; text-align: right; }
   .rl-crn { white-space: nowrap; }
+  table.rl-tbl td.rl-desc { width: 18%; min-width: 160px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .rl-num { font-weight: 700; color: var(--navy); white-space: nowrap; }
   .rl-tag { display: inline-block; font-size: 10px; background: var(--amber-soft); color: #8A5A12; border-radius: 10px; padding: 0 7px; }
   .rl-acts { white-space: nowrap; }
@@ -2844,11 +2845,11 @@ function rlRender(){
   brEl('rl-export-all').disabled = !rows.length;
   brEl('rl-body').innerHTML = !rows.length ? '<div class="empty-note">لا توجد بلاغات مطابقة</div>' : `
     <div class="rl-wrap"><table class="rl-tbl">
-      <thead><tr>${['رقم البلاغ','وقت التلقي','CRN','المنطقة','اسم العميل','الهاتف','نوع البلاغ','الأولوية','الإجراء المتخذ','إجراءات'].map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+      <thead><tr>${['رقم البلاغ','وقت التلقي','CRN','المنطقة','اسم العميل','الهاتف','نوع البلاغ','وصف البلاغ','الأولوية','الإجراء المتخذ','إجراءات'].map(h=>`<th>${h}</th>`).join('')}</tr></thead>
       <tbody>${rows.map(r => { const id = rlEsc(r.id); return `<tr data-id="${id}">
         <td class="rl-num">${id}${r.sample ? '<br><span class="rl-tag">تجريبي</span>' : ''}</td>
         <td>${rlEsc(rlDateTime(r.received))}</td><td class="rl-crn"><bdi dir="ltr">${rlEsc(rlCrn(r.crn))}</bdi></td>
-        ${[r.place, r.name, r.phone, r.type, r.priority, r.action].map(v => `<td>${rlEsc(v)}</td>`).join('')}
+        ${[r.place, r.name, r.phone, r.type].map(v => `<td>${rlEsc(v)}</td>`).join('')}<td class="rl-desc">${rlEsc(r.desc)}</td>${[r.priority, r.action].map(v => `<td>${rlEsc(v)}</td>`).join('')}
         <td class="rl-acts">
           <button aria-label="تعديل البلاغ ${id}" onclick="rlEdit(this.closest('tr').dataset.id)">تعديل</button>
           <button aria-label="طباعة البلاغ ${id}" onclick="woPrint(this.closest('tr').dataset.id)">طباعة</button>

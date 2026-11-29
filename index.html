@@ -662,6 +662,7 @@
   .br-page .f-item input[type=datetime-local], .br-page .f-item input[type=tel] { width: 100%; padding: 8px 11px; border: 1.5px solid var(--line); border-radius: 7px; font-size: 14px; background: #fff; font-family: inherit; }
   .br-page .br-grid6 { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
   .br-req { color: var(--bad); }
+  .br-hint { margin: 0 0 10px 0; font-size: 12.5px; color: var(--ink-soft); }
   .br-page .f-item input#br-p3[readonly] { background: var(--row-alt); border-style: dashed; color: var(--navy); font-weight: 700; cursor: default; }
   .br-auto { padding: 8px 11px; border: 1.5px dashed var(--line); border-radius: 7px; background: var(--row-alt); color: var(--navy); font-weight: 700; min-height: 42px; }
   .br-ltr { direction: ltr; text-align: right; letter-spacing: 1px; }
@@ -926,6 +927,7 @@
           <div class="f-item wide"><label>الموقع (المنطقة)</label><div class="br-auto" id="br-place">—</div></div>
         </div>
         <div class="sec-title">بيانات العميل</div>
+        <p class="br-hint">الاسم والعنوان ورقم العداد بيظهروا تلقائي بعد إدخال الـ CRN كامل (بيانات تجريبية)، وتقدر تعدّلهم.</p>
         <div class="form-grid">
           <div class="f-item"><label>اسم العميل <span class="br-req">*</span></label><input type="text" id="br-name" data-req ></div>
           <div class="f-item"><label>رقم هاتف العميل <span class="br-req">*</span></label><input type="tel" id="br-phone" data-req inputmode="numeric" oninput="this.value=brDigits(this.value)"></div>
@@ -2586,6 +2588,29 @@ function brRefresh(){
   const keys = ['gov','area','sector','block','building','apt'];
   const full = keys.every(k => val(k) !== '');
   brEl('br-crn').textContent = full ? keys.map(k => val(k).padStart(Number(brEl('br-'+k).dataset.len),'0')).join('') : '—';
+  brFillClient(full ? brEl('br-crn').textContent : '');
+}
+/* بيانات عميل تجريبية ثابتة لكل CRN (مفيش قاعدة بيانات عملاء في الماكيت) */
+function brDemoClient(crn){
+  let h = 0;
+  for(const c of crn) h = (Math.imul(h, 31) + Number(c)) >>> 0;
+  const [sector, block, building, apt] = [crn.slice(4,6), crn.slice(6,8), crn.slice(8,10), crn.slice(10)];
+  const place = brEl('br-place').textContent;
+  return {name:`عميل تجريبي ${h % 9000 + 1000}`,
+    'client-address':`شقة ${Number(apt)} - عمارة ${Number(building)} - بلوك ${Number(block)} - قطاع ${Number(sector)}${place === '—' ? '' : ' - ' + place}`,
+    'meter-no':String(h % 90000000 + 10000000)};
+}
+let brAuto = {crn:'', data:null};
+/* بنملى الخانات لما الـ CRN يتغير بس، عشان تعديلات المستخدم ما تتمسحش */
+function brFillClient(crn){
+  if(crn === brAuto.crn) return;
+  const old = brAuto.data, data = crn ? brDemoClient(crn) : null;
+  ['name','client-address','meter-no'].forEach(k => {
+    const el = brEl('br-'+k);
+    if(data){ el.value = data[k]; el.classList.remove('br-invalid'); }
+    else if(old && el.value === old[k]) el.value = '';
+  });
+  brAuto = {crn, data};
 }
 /* تغيير أي كود بيمسح اللي بعده في العنوان */
 function brCode(el){
@@ -2758,6 +2783,7 @@ function rlEdit(id){
   brEl('br-works').querySelectorAll('input').forEach(c => c.checked = r.works.includes(c.value));
   brEl('br-other-wrap').style.display = brEl('br-other-chk').checked ? 'block' : 'none';
   brEl('br-meter').style.display = r.type === brCodedType ? 'block' : 'none';
+  brAuto = {crn:r.crn, data:null};   /* التعديل بيعرض البيانات المحفوظة زي ما هي */
   brShowMeaning(); brRefresh(); brLoss(); brToggleLeak();
   brEl('br-materials').innerHTML = '';
   for(let i = 0; i < Math.max(3, r.materials.length); i++){

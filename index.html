@@ -667,6 +667,21 @@
   .br-auto { padding: 8px 11px; border: 1.5px dashed var(--line); border-radius: 7px; background: var(--row-alt); color: var(--navy); font-weight: 700; min-height: 42px; }
   .br-ltr { direction: ltr; text-align: right; letter-spacing: 1px; }
   .br-page .br-invalid { border-color: var(--bad) !important; background-color: var(--bad-bg) !important; }
+  .br-sign-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .br-sign-wrap .btn { padding: 8px 14px; font-size: 13.5px; }
+  .br-sign-thumb { max-width: 160px; max-height: 70px; border: 1.5px solid var(--line); border-radius: 7px; background: #fff; display: none; object-fit: contain; }
+  .br-sign-wrap.has-sign .br-sign-thumb { display: block; }
+  .br-sign-wrap.has-sign .br-sign-empty { display: none; }
+  .br-sign-empty { font-size: 12.5px; color: var(--ink-soft); }
+  .br-sign-remove { display: none; color: var(--bad); background: none; border: none; cursor: pointer; font-size: 13px; text-decoration: underline; padding: 0; }
+  .br-sign-wrap.has-sign .br-sign-remove { display: inline; }
+  .br-sign-kind { display: none; align-items: center; gap: 14px; margin-top: 8px; font-size: 13px; color: var(--ink-soft); flex-basis: 100%; }
+  .br-sign-wrap.has-sign ~ .br-sign-kind { display: flex; }
+  .br-sign-kind label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .br-sign-modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 200; display: flex; align-items: center; justify-content: center; }
+  .br-sign-modal .box { background: #fff; border-radius: 12px; padding: 16px; max-width: 94vw; }
+  .br-sign-modal canvas { border: 1.5px dashed var(--line); border-radius: 8px; background: #fff; touch-action: none; display: block; }
+  .br-sign-modal .acts { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end; }
   .br-errors { margin-top: 18px; padding: 12px 16px; border: 1.5px solid var(--bad); border-radius: 8px; background: var(--bad-bg); color: var(--bad); font-size: 13.5px; font-weight: 600; }
   .br-errors ul { margin: 6px 0 0 0; padding-right: 20px; }
   @media (max-width: 780px) { .br-page table.data-tbl { min-width: 0; } }
@@ -756,12 +771,23 @@
   #wo-print .wo-notes { border: 1px solid #000; }
   #wo-print .wo-sign { display: grid; grid-template-columns: 60mm 60mm; justify-content: space-between; margin-top: 3mm; }
   #wo-print .wo-sign .wo-line { margin-top: 1mm; }
+  #wo-print .wo-cust-sign { margin-top: 2mm; }
+  #wo-print .wo-sign-img { width: 50mm; height: 20mm; object-fit: contain; border: 1px solid #000; margin-top: 1mm; display: block; }
   #wo-print .wo-foot { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1.5px solid #000; margin-top: 4mm; padding-top: 1mm; font-weight: 700; font-size: 9.5pt; }
   #wo-print.wo-measure { display: block; position: absolute; visibility: hidden; top: 0; right: 0; }
   @page wo-page { size: A4 portrait; margin: 8mm 10mm; }
   @media print {
     body.wo-printing > *:not(#wo-print) { display: none !important; }
     body.wo-printing #wo-print { display: block; page: wo-page; }
+  }
+  #photo-print { display: none; }
+  #photo-print .ph { text-align: center; }
+  #photo-print .ph h2 { font-size: 13pt; margin-bottom: 10mm; }
+  #photo-print .ph img { max-width: 170mm; max-height: 230mm; object-fit: contain; }
+  @page photo-page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    body.photo-printing > *:not(#photo-print) { display: none !important; }
+    body.photo-printing #photo-print { display: block; page: photo-page; }
   }
 
   @media print {
@@ -940,6 +966,23 @@
           <div class="f-item"><label>نوع البلاغ <span class="br-req">*</span></label><select data-req class="dd" id="br-type" onchange="brToggleMeter()"><option value="">اختر...</option><option value="إعادة تشغيل">إعادة تشغيل</option><option value="بلاغ إشتباه تسريب">بلاغ إشتباه تسريب</option><option value="بلاغ إنهيار ارضي">بلاغ إنهيار ارضي</option><option value="بلاغ إنهيار عقار أو جزء منه">بلاغ إنهيار عقار أو جزء منه</option><option value="بلاغ تأمين شقة أو عقار">بلاغ تأمين شقة أو عقار</option><option value="بلاغ تأمين شقة أو عقار للعبث">بلاغ تأمين شقة أو عقار للعبث</option><option value="بلاغ تسريب ( أعطال ) داخل أجهزة">بلاغ تسريب ( أعطال ) داخل أجهزة</option><option value="بلاغ تسريب (أعطال) داخل أجهزة (محولة حديثا )">بلاغ تسريب (أعطال) داخل أجهزة (محولة حديثا )</option><option value="بلاغ تسريب من الشبكة الأرضية">بلاغ تسريب من الشبكة الأرضية</option><option value="بلاغ تسريب من تركيبات داخلية / خارجية">بلاغ تسريب من تركيبات داخلية / خارجية</option><option value="بلاغ تسريب من دخلات أجهزة">بلاغ تسريب من دخلات أجهزة</option><option value="بلاغ تسريب من فرعة الخدمة">بلاغ تسريب من فرعة الخدمة</option><option value="بلاغ حريق بسبب الغاز">بلاغ حريق بسبب الغاز</option><option value="بلاغ حريق بغير سبب الغاز">بلاغ حريق بغير سبب الغاز</option><option value="بلاغ رائحة عادم">بلاغ رائحة عادم</option><option value="بلاغ عدم إختصاص">بلاغ عدم إختصاص</option><option value="بلاغ عطل عداد( كودي)">بلاغ عطل عداد( كودي)</option><option value="بلاغ عطل عداد( ميكانيكي)">بلاغ عطل عداد( ميكانيكي)</option><option value="بلاغ عطل منظم منزلي / ضعف غاز">بلاغ عطل منظم منزلي / ضعف غاز</option><option value="بلاغ كبار عملاء (صناعي / تجاري )">بلاغ كبار عملاء (صناعي / تجاري )</option><option value="بلاغ كسر الشبكة الأرضية">بلاغ كسر الشبكة الأرضية</option><option value="بلاغ كسر خط خدمة خارجي">بلاغ كسر خط خدمة خارجي</option><option value="بلاغ كسر فرعة خدمة (شبكات)">بلاغ كسر فرعة خدمة (شبكات)</option><option value="بلاغ ماس كهربي">بلاغ ماس كهربي</option><option value="بلاغ متنوع">بلاغ متنوع</option><option value="بلاغ وهمي">بلاغ وهمي</option><option value="عطل منظم محوري">عطل منظم محوري</option><option value="رافض تأمين">رافض تأمين</option></select></div>
           <div class="f-item"><label>أولوية البلاغ <span class="br-req">*</span></label><select data-req class="dd" id="br-priority" ><option value="">اختر...</option><option value="درجة أولى">درجة أولى</option><option value="درجة ثانية">درجة ثانية</option><option value="درجة ثالثة">درجة ثالثة</option></select></div>
           <div class="f-item full"><label>وصف البلاغ</label><textarea id="br-desc"></textarea></div>
+          <div class="f-item full">
+            <label>توقيع العميل</label>
+            <input type="hidden" id="br-signature" value="">
+            <div class="br-sign-wrap" id="br-sign-wrap">
+              <img class="br-sign-thumb" id="br-sign-thumb" alt="توقيع العميل">
+              <span class="br-sign-empty">لا يوجد توقيع (اختياري)</span>
+              <button type="button" class="btn btn-ghost" onclick="brEl('br-sign-file').click()">📷 رفع صورة (كاميرا أو وسائط)</button>
+              <button type="button" class="btn btn-ghost" onclick="brSignOpenPad()">✍️ رسم توقيع</button>
+              <button type="button" class="br-sign-remove" onclick="brSignClear()">✕ مسح التوقيع</button>
+            </div>
+            <div class="br-sign-kind">
+              <span>الصورة دي:</span>
+              <label><input type="radio" name="br-sign-kind" id="br-sign-kind-sig" value="sig" checked> توقيع العميل (تتطبع في أمر الشغل)</label>
+              <label><input type="radio" name="br-sign-kind" value="photo"> صورة مرفقة فقط (تتطبع في ورقة منفصلة)</label>
+            </div>
+            <input type="file" id="br-sign-file" accept="image/*" capture="environment" style="display:none" onchange="brSignFileChosen(this)">
+          </div>
         </div>
         <div id="br-meter" style="display:none;">
         <div class="sec-title">العداد الكودي</div>
@@ -968,7 +1011,8 @@
           <tbody id="br-materials"></tbody>
         </table></div>
         <div class="form-grid" style="margin-top:16px;">
-          <div class="f-item"><label>رقم العداد</label><input type="text" id="br-meter-no" ></div>
+          <div class="f-item full"><label>رقم العداد على السيستم</label><input type="text" id="br-meter-no" ></div>
+          <div class="f-item full"><label>رقم العداد في الطبيعة</label><input type="text" id="br-meter-no-field" ></div>
         </div>
         <div class="sec-title">إنهاء البلاغ</div>
         <div class="form-grid">
@@ -1012,7 +1056,7 @@
 
       <div class="panel report-hidden" id="cr-report">
         <div class="cr-actions no-print" id="cr-actions">
-          <button class="btn btn-ghost" onclick="window.print()">🖨 طباعة التقرير</button>
+          <button class="btn btn-ghost" onclick="printReportFit('cr-report')">🖨 طباعة التقرير</button>
           <button class="btn btn-primary" onclick="crExport()">⬇ تنزيل Excel</button>
         </div>
         <div class="report-title">
@@ -1041,7 +1085,7 @@
 
       <div class="panel report-hidden" id="tr-report">
         <div class="cr-actions no-print" id="tr-actions">
-          <button class="btn btn-ghost" onclick="window.print()">🖨 طباعة التقرير</button>
+          <button class="btn btn-ghost" onclick="printReportFit('tr-report')">🖨 طباعة التقرير</button>
           <button class="btn btn-primary" onclick="trExport()">⬇ تنزيل Excel</button>
         </div>
         <div class="report-title">
@@ -1760,6 +1804,7 @@
 </div>
 
 <div id="wo-print" aria-hidden="true"></div>
+<div id="photo-print" aria-hidden="true"></div>
 
 <script>
 /* ============ PAGE REGISTRY ============ */
@@ -2744,7 +2789,7 @@ function rlWrite(list){
 /* ---- صفحة التسجيل: تجميع وتفريغ وتعديل ---- */
 const brFields = {gov:'gov', area:'area', sector:'sector', block:'block', building:'building', apt:'apt', name:'name', phone:'phone',
   clientAddress:'client-address', received:'received', type:'type', priority:'priority', desc:'desc',
-  code:'code', card:'card', arrival:'arrival', worker:'worker', other:'other', p1:'p1', p2:'p2', p3:'p3', meterNo:'meter-no', notes:'notes', action:'action', end:'end'};
+  code:'code', card:'card', arrival:'arrival', worker:'worker', other:'other', p1:'p1', p2:'p2', p3:'p3', meterNo:'meter-no', meterNoField:'meter-no-field', notes:'notes', action:'action', end:'end', signature:'signature'};
 function brCollect(){
   ['gov','area','sector','block','building','apt'].forEach(k => brPad(brEl('br-'+k)));
   brLoss();
@@ -2754,6 +2799,7 @@ function brCollect(){
   r.place = brEl('br-place').textContent === '—' ? '' : brEl('br-place').textContent;
   r.works = [...brEl('br-works').querySelectorAll('input:checked')].map(x => x.value);
   r.materials = [...brEl('br-materials').rows].map(tr => { const i = tr.querySelectorAll('input'); return {n:i[0].value.trim(), q:i[1].value}; }).filter(m => m.n || m.q);
+  r.signatureKind = (document.querySelector('input[name="br-sign-kind"]:checked') || {}).value || 'sig';
   return r;
 }
 function brReset(){
@@ -2769,8 +2815,75 @@ function brReset(){
   brEl('br-submit').textContent = 'تسجيل';
   brEl('br-cancel').style.display = 'none';
   brToggleMeter(); brToggleOther(); brInit();
+  brSignRefresh();
 }
 function brOpenNew(){ if(brEditId) brReset(); showPage('report-entry'); }
+/* ---- توقيع العميل: رفع صورة أو رسم إلكتروني، بيتحفظ كـ base64 صغير جوه البلاغ ---- */
+function brSignRefresh(){
+  const v = brEl('br-signature').value, wrap = brEl('br-sign-wrap'), img = brEl('br-sign-thumb');
+  wrap.classList.toggle('has-sign', !!v);
+  img.src = v || '';
+}
+function brSignSet(dataUrl){ brEl('br-signature').value = dataUrl; brSignRefresh(); }
+function brSignClear(){ brSignSet(''); brEl('br-sign-file').value = ''; brEl('br-sign-kind-sig').checked = true; }
+function brSignShrink(img, cb){
+  const maxW = 320, maxH = 160;
+  let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  const ratio = Math.min(1, maxW / w, maxH / h);
+  w = Math.max(1, Math.round(w * ratio)); h = Math.max(1, Math.round(h * ratio));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+  cb(c.toDataURL('image/jpeg', 0.8));
+}
+function brSignFileChosen(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => brSignShrink(img, brSignSet);
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function brSignOpenPad(){
+  const modal = document.createElement('div');
+  modal.className = 'br-sign-modal';
+  modal.innerHTML = `<div class="box">
+    <div style="font-weight:700;margin-bottom:8px;">ارسم توقيع العميل</div>
+    <canvas id="br-sign-canvas" width="320" height="160"></canvas>
+    <div class="acts">
+      <button type="button" class="btn btn-ghost" id="br-sign-pad-clear">مسح</button>
+      <button type="button" class="btn btn-ghost" id="br-sign-pad-cancel">إلغاء</button>
+      <button type="button" class="btn btn-primary" id="br-sign-pad-save">حفظ التوقيع</button>
+    </div></div>`;
+  document.body.appendChild(modal);
+  const canvas = modal.querySelector('#br-sign-canvas'), ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  let drawing = false, drawn = false, last = null;
+  const pos = e => { const r = canvas.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+  const start = e => { drawing = true; last = pos(e); canvas.setPointerCapture(e.pointerId); };
+  const move = e => {
+    if(!drawing) return;
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p; drawn = true;
+  };
+  const end = () => { drawing = false; };
+  canvas.addEventListener('pointerdown', start);
+  canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointerleave', end);
+  const close = () => modal.remove();
+  modal.querySelector('#br-sign-pad-clear').onclick = () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); drawn = false; };
+  modal.querySelector('#br-sign-pad-cancel').onclick = close;
+  modal.querySelector('#br-sign-pad-save').onclick = () => {
+    if(!drawn){ alert('ارسم التوقيع الأول'); return; }
+    brSignSet(canvas.toDataURL('image/png'));
+    close();
+  };
+}
 function brDirty(){
   return [...brEl('br-form').querySelectorAll('input:not([type=checkbox]), select, textarea')].some(x => x.value !== '') || !!brEl('br-works').querySelector('input:checked');
 }
@@ -2785,7 +2898,8 @@ function rlEdit(id){
   brEl('br-other-wrap').style.display = brEl('br-other-chk').checked ? 'block' : 'none';
   brEl('br-meter').style.display = r.type === brCodedType ? 'block' : 'none';
   brAuto = {crn:r.crn, data:null};   /* التعديل بيعرض البيانات المحفوظة زي ما هي */
-  brShowMeaning(); brRefresh(); brLoss(); brToggleLeak();
+  document.querySelectorAll('input[name="br-sign-kind"]').forEach(c => c.checked = c.value === (r.signatureKind || 'sig'));
+  brShowMeaning(); brRefresh(); brLoss(); brToggleLeak(); brSignRefresh();
   brEl('br-materials').innerHTML = '';
   for(let i = 0; i < Math.max(3, r.materials.length); i++){
     brAddMaterial();
@@ -2853,6 +2967,7 @@ function rlRender(){
         <td class="rl-acts">
           <button aria-label="تعديل البلاغ ${id}" onclick="rlEdit(this.closest('tr').dataset.id)">تعديل</button>
           <button aria-label="طباعة البلاغ ${id}" onclick="woPrint(this.closest('tr').dataset.id)">طباعة</button>
+          ${r.signature && r.signatureKind === 'photo' ? `<button aria-label="طباعة الصورة المرفقة بالبلاغ ${id}" onclick="photoPrint(this.closest('tr').dataset.id)">طباعة الصورة</button>` : ''}
         </td></tr>`; }).join('')}</tbody>
     </table></div>`;
 }
@@ -2864,8 +2979,9 @@ const rlColumns = [
   ['كود خطأ العداد', r=>r.code], ['معنى الكود', r=>brCodeMeaning[r.code] || ''], ['استخدام كارت التشغيل', r=>r.card],
   ['وقت الوصول', r=>rlDateTime(r.arrival)], ['القائم بالأعمال', r=>r.worker || ''], ['الأعمال المنفذة', r=>r.works.join('، ')], ['أعمال أخرى', r=>r.other],
   ['الضغط الابتدائي (مللي بار)', r=>rlNum(r.p1)], ['الضغط بعد دقيقتين (مللي بار)', r=>rlNum(r.p2)], ['الفقد في الضغط (مللي بار)', r=>rlNum(r.p3)],
-  ['الخامات والكمية', r=>r.materials.map(m => m.q ? `${m.n} × ${m.q}` : m.n).join('، ')], ['رقم العداد', r=>r.meterNo],
-  ['ملاحظات', r=>r.notes], ['الإجراء المتخذ', r=>r.action], ['وقت انتهاء البلاغ', r=>rlDateTime(r.end)], ['بيان تجريبي', r=>r.sample ? 'نعم' : ''],
+  ['الخامات والكمية', r=>r.materials.map(m => m.q ? `${m.n} × ${m.q}` : m.n).join('، ')], ['رقم العداد على السيستم', r=>r.meterNo], ['رقم العداد في الطبيعة', r=>r.meterNoField],
+  ['ملاحظات', r=>r.notes], ['الإجراء المتخذ', r=>r.action], ['وقت انتهاء البلاغ', r=>rlDateTime(r.end)],
+  ['نوع الصورة المرفقة', r=> !r.signature ? '' : (r.signatureKind === 'photo' ? 'صورة مرفقة' : 'توقيع العميل')], ['بيان تجريبي', r=>r.sample ? 'نعم' : ''],
 ];
 function rlNum(v){ return v === '' || v == null || isNaN(v) ? '' : Number(v); }
 function rlExport(){
@@ -2927,9 +3043,11 @@ function woHtml(r){
           <div class="wo-other wo-chk"><i>${r.works.includes('أعمال أخرى') ? '✓' : ''}</i><div class="wo-line" style="flex:1"><b>أعمال أخرى :</b><span>${rlEsc(r.other)}</span></div></div></div></td></tr>
     </table>
     <div class="wo-box"><div class="wo-lines">${rlEsc([r.desc, meaning].filter(Boolean).join('\n'))}</div></div>
+    <div class="wo-cust-sign">${r.signature && r.signatureKind !== 'photo' ? `<div class="wo-line"><b>توقيع العميل :</b><img class="wo-sign-img" src="${r.signature}"></div>` : line('توقيع العميل','')}</div>
     <table style="margin-top:2mm">
       <colgroup><col style="width:18%"><col style="width:12%"><col style="width:22%"><col style="width:9%"><col style="width:23%"><col style="width:16%"></colgroup>
-      <tr style="height:8mm"><th>اختبار الصلاحية</th><th>الضغط</th><th>الخامات المستخدمة</th><th>الكمية</th><th>رقم العداد</th><td>${rlEsc(r.meterNo)}</td></tr>
+      <tr style="height:8mm"><th>اختبار الصلاحية</th><th>الضغط</th><th>الخامات المستخدمة</th><th>الكمية</th><th>رقم العداد على السيستم</th><td>${rlEsc(r.meterNo)}</td></tr>
+      <tr style="height:8mm"><td colspan="4"></td><th>رقم العداد في الطبيعة</th><td>${rlEsc(r.meterNoField)}</td></tr>
       ${test}
     </table>
     <div class="wo-sec">ملاحظات</div>
@@ -2964,7 +3082,39 @@ function woPrint(id){
 window.addEventListener('afterprint', () => {
   document.body.classList.remove('wo-printing');
   if(woOldTitle !== null){ document.title = woOldTitle; woOldTitle = null; }
+  document.body.classList.remove('photo-printing');
+  if(photoOldTitle !== null){ document.title = photoOldTitle; photoOldTitle = null; }
+  document.querySelectorAll('.cr-report-fit').forEach(el => { el.style.zoom = ''; el.classList.remove('cr-report-fit'); });
 });
+/* بتصغّر محتوى تقرير عدادات مسبق الدفع / أنواع البلاغات عشان يفضل صفحة A4 واحدة بالعرض لو الصفوف كتّرت */
+function printReportFit(id){
+  const el = brEl(id);
+  if(!el){ window.print(); return; }
+  el.style.zoom = '';
+  el.classList.remove('cr-report-fit');
+  requestAnimationFrame(() => {
+    /* بنقيس بس الجزء اللي بيتطبع فعلاً (مش شريط الأزرار no-print) عشان القياس يبقى مطابق لورقة الطباعة */
+    const kids = [...el.children].filter(c => !c.classList.contains('no-print'));
+    const maxPx = 190 * 96 / 25.4;   /* ارتفاع A4 بالعرض بعد هامش 10مم فوق وتحت */
+    if(kids.length){
+      const h = kids[kids.length - 1].getBoundingClientRect().bottom - kids[0].getBoundingClientRect().top;
+      if(h > maxPx){ el.style.zoom = String(maxPx / h); el.classList.add('cr-report-fit'); }
+    }
+    window.print();
+  });
+}
+/* ---- طباعة الصورة المرفقة (لو مش توقيع) في ورقة منفصلة لوحدها ---- */
+let photoOldTitle = null;
+function photoPrint(id){
+  const r = brReports().find(x => x.id === id);
+  if(!r || !r.signature || r.signatureKind !== 'photo') return;
+  brEl('photo-print').innerHTML = `<div class="ph"><h2>صورة مرفقة ببلاغ رقم ${rlEsc(r.id)}</h2><img src="${r.signature}"></div>`;
+  if(photoOldTitle === null) photoOldTitle = document.title;
+  document.title = `صورة مرفقة - ${r.id}`;
+  document.body.classList.add('photo-printing');
+  const img = brEl('photo-print').querySelector('img');
+  img.decode().catch(() => {}).then(() => window.print());
+}
 
 /* ============ تقرير عدادات مسبق الدفع (بيانات توضيحية) ============ */
 const crGovNames = {'1':'القاهرة', '11':'القليوبية'};

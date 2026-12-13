@@ -667,21 +667,27 @@
   .br-auto { padding: 8px 11px; border: 1.5px dashed var(--line); border-radius: 7px; background: var(--row-alt); color: var(--navy); font-weight: 700; min-height: 42px; }
   .br-ltr { direction: ltr; text-align: right; letter-spacing: 1px; }
   .br-page .br-invalid { border-color: var(--bad) !important; background-color: var(--bad-bg) !important; }
-  .br-sign-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .br-sign-wrap .btn { padding: 8px 14px; font-size: 13.5px; }
-  .br-sign-thumb { max-width: 160px; max-height: 70px; border: 1.5px solid var(--line); border-radius: 7px; background: #fff; display: none; object-fit: contain; }
-  .br-sign-wrap.has-sign .br-sign-thumb { display: block; }
-  .br-sign-wrap.has-sign .br-sign-empty { display: none; }
+  /* ===== توقيع العميل (اختياري) ===== */
+  .br-sign-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .br-sign-modes .btn-sign { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 7px; background: #fff; color: var(--navy); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .br-sign-modes .btn-sign:hover { border-color: var(--navy); background: var(--amber-soft); }
+  .br-sign-modes .btn-sign.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .br-sign-modes .btn-sign[disabled] { opacity: .45; cursor: not-allowed; }
+  .br-sign-stage { margin-top: 8px; min-height: 96px; padding: 8px; border: 1.5px dashed var(--line); border-radius: 8px; background: var(--row-alt); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .br-sign-stage img { max-height: 120px; max-width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
   .br-sign-empty { font-size: 12.5px; color: var(--ink-soft); }
-  .br-sign-remove { display: none; color: var(--bad); background: none; border: none; cursor: pointer; font-size: 13px; text-decoration: underline; padding: 0; }
-  .br-sign-wrap.has-sign .br-sign-remove { display: inline; }
-  .br-sign-kind { display: none; align-items: center; gap: 14px; margin-top: 8px; font-size: 13px; color: var(--ink-soft); flex-basis: 100%; }
-  .br-sign-wrap.has-sign ~ .br-sign-kind { display: flex; }
-  .br-sign-kind label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
-  .br-sign-modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 200; display: flex; align-items: center; justify-content: center; }
-  .br-sign-modal .box { background: #fff; border-radius: 12px; padding: 16px; max-width: 94vw; }
-  .br-sign-modal canvas { border: 1.5px dashed var(--line); border-radius: 8px; background: #fff; touch-action: none; display: block; }
-  .br-sign-modal .acts { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end; }
+  .br-sign-hint { font-size: 11.5px; color: var(--ink-soft); }
+  #br-sign-canvas { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 1040 / 300; background: #fff; border: 1px solid var(--line); border-radius: 6px; touch-action: none; cursor: crosshair; }
+  .br-sign-tools { display: flex; gap: 6px; }
+  .br-sign-tools button { height: 32px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 7px; background: #fff; color: var(--navy); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .br-sign-tools button:hover { border-color: var(--navy); background: var(--amber-soft); }
+  .br-sign-tools button.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+  /* نافذة الكاميرا */
+  .br-cam { position: fixed; inset: 0; z-index: 130; padding: 16px; background: rgba(8,20,26,.72); display: flex; align-items: center; justify-content: center; }
+  .br-cam-box { width: min(560px, 100%); background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .br-cam-title { margin-bottom: 8px; color: var(--navy); font-weight: 700; }
+  .br-cam-box video { display: block; width: 100%; border-radius: 8px; background: #000; }
+  .br-cam-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 10px; }
   .br-errors { margin-top: 18px; padding: 12px 16px; border: 1.5px solid var(--bad); border-radius: 8px; background: var(--bad-bg); color: var(--bad); font-size: 13.5px; font-weight: 600; }
   .br-errors ul { margin: 6px 0 0 0; padding-right: 20px; }
   @media (max-width: 780px) { .br-page table.data-tbl { min-width: 0; } }
@@ -697,9 +703,7 @@
   table.cr-tbl td:first-child, table.cr-tbl tfoot td { font-weight: 700; background: var(--amber-soft); }
   table.cr-tbl .cr-name { width: 9%; }
   @media (max-width: 780px) { .cr-page .filter-item input[type=date], .cr-page .filter-item select.dd { width: 100%; } }
-  @page cr-landscape { size: A4 landscape; margin: 10mm; }
   @media print {
-    .cr-page { page: cr-landscape; }
     .cr-wrap { overflow: visible; }
     table.cr-tbl { min-width: 0; font-size: 10px; }
     table.cr-tbl th { font-size: 9px; background: #E5E5E5; color: #000; }
@@ -771,23 +775,18 @@
   #wo-print .wo-notes { border: 1px solid #000; }
   #wo-print .wo-sign { display: grid; grid-template-columns: 60mm 60mm; justify-content: space-between; margin-top: 3mm; }
   #wo-print .wo-sign .wo-line { margin-top: 1mm; }
-  #wo-print .wo-cust-sign { margin-top: 2mm; }
-  #wo-print .wo-sign-img { width: 50mm; height: 20mm; object-fit: contain; border: 1px solid #000; margin-top: 1mm; display: block; }
+  #wo-print .wo-client-sign { display: flex; align-items: center; gap: 3mm; min-height: 18mm; border: 1px solid #000; border-top: none; padding: 1mm 2mm; margin-top: 2mm; }
+  #wo-print .wo-client-sign img { max-height: 16mm; max-width: 70mm; vertical-align: middle; }
   #wo-print .wo-foot { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1.5px solid #000; margin-top: 4mm; padding-top: 1mm; font-weight: 700; font-size: 9.5pt; }
   #wo-print.wo-measure { display: block; position: absolute; visibility: hidden; top: 0; right: 0; }
-  @page wo-page { size: A4 portrait; margin: 8mm 10mm; }
+  #wo-print .wo-attach { width: 189mm; margin: 0 auto; padding: 0 .5mm; color: #000; background: #fff; font-weight: 600; font-size: 10.5pt; break-before: page; }
+  #wo-print .wo-attach-head { margin-bottom: 4mm; border: 1.5px solid #000; padding: 1.5mm 4mm; text-align: center; font-size: 14pt; font-weight: 700; }
+  #wo-print .wo-attach-box { border: 1px solid #000; padding: 4mm; text-align: center; }
+  #wo-print .wo-attach-box img { display: block; width: 100%; max-width: 168mm; height: auto; max-height: 168mm; margin: 0 auto; }
+  #wo-print .wo-attach-meta { margin-top: 3mm; font-size: 10pt; text-align: right; }
   @media print {
     body.wo-printing > *:not(#wo-print) { display: none !important; }
-    body.wo-printing #wo-print { display: block; page: wo-page; }
-  }
-  #photo-print { display: none; }
-  #photo-print .ph { text-align: center; }
-  #photo-print .ph h2 { font-size: 13pt; margin-bottom: 10mm; }
-  #photo-print .ph img { max-width: 170mm; max-height: 230mm; object-fit: contain; }
-  @page photo-page { size: A4 portrait; margin: 12mm; }
-  @media print {
-    body.photo-printing > *:not(#photo-print) { display: none !important; }
-    body.photo-printing #photo-print { display: block; page: photo-page; }
+    body.wo-printing #wo-print { display: block; }
   }
 
   @media print {
@@ -967,21 +966,27 @@
           <div class="f-item"><label>أولوية البلاغ <span class="br-req">*</span></label><select data-req class="dd" id="br-priority" ><option value="">اختر...</option><option value="درجة أولى">درجة أولى</option><option value="درجة ثانية">درجة ثانية</option><option value="درجة ثالثة">درجة ثالثة</option></select></div>
           <div class="f-item full"><label>وصف البلاغ</label><textarea id="br-desc"></textarea></div>
           <div class="f-item full">
-            <label>توقيع العميل</label>
-            <input type="hidden" id="br-signature" value="">
-            <div class="br-sign-wrap" id="br-sign-wrap">
-              <img class="br-sign-thumb" id="br-sign-thumb" alt="توقيع العميل">
-              <span class="br-sign-empty">لا يوجد توقيع (اختياري)</span>
-              <button type="button" class="btn btn-ghost" onclick="brEl('br-sign-file').click()">📷 رفع صورة (كاميرا أو وسائط)</button>
-              <button type="button" class="btn btn-ghost" onclick="brSignOpenPad()">✍️ رسم توقيع</button>
-              <button type="button" class="br-sign-remove" onclick="brSignClear()">✕ مسح التوقيع</button>
+            <div class="sec-title" style="margin:0 0 6px;">توقيع العميل <span class="br-sign-hint">(اختياري — بيتحفظ مع البلاغ)</span></div>
+            <div class="br-sign-modes">
+              <button type="button" class="btn-sign" id="br-sign-b-cam" onclick="brSignCamera()">📷 كاميرا</button>
+              <button type="button" class="btn-sign" id="br-sign-b-gal" onclick="brSignGallery()">🖼 وسائط</button>
+              <button type="button" class="btn-sign" id="br-sign-b-draw" onclick="brSignDraw()">✍ رسم إلكتروني</button>
+              <button type="button" class="btn-sign" id="br-sign-b-clear" onclick="brSignClear()" disabled>إزالة التوقيع</button>
             </div>
-            <div class="br-sign-kind">
-              <span>الصورة دي:</span>
-              <label><input type="radio" name="br-sign-kind" id="br-sign-kind-sig" value="sig" checked> توقيع العميل (تتطبع في أمر الشغل)</label>
-              <label><input type="radio" name="br-sign-kind" value="photo"> صورة مرفقة فقط (تتطبع في ورقة منفصلة)</label>
+            <input type="file" id="br-sign-file" accept="image/*" hidden>
+            <input type="file" id="br-sign-cam-file" accept="image/*" capture="environment" hidden>
+            <div class="br-sign-stage" id="br-sign-stage">
+              <span class="br-sign-empty" id="br-sign-empty">مفيش توقيع — اختر طريقة من فوق</span>
+              <img id="br-sign-img" alt="توقيع العميل" style="display:none;">
             </div>
-            <input type="file" id="br-sign-file" accept="image/*" capture="environment" style="display:none" onchange="brSignFileChosen(this)">
+            <div id="br-sign-draw-wrap" style="display:none;">
+              <canvas id="br-sign-canvas" width="1040" height="300"></canvas>
+              <div class="br-sign-tools">
+                <button type="button" class="primary" onclick="brSignSaveDraw()">حفظ الرسم</button>
+                <button type="button" onclick="brSignClearDraw()">مسح الرسم</button>
+                <button type="button" onclick="brSignDrawHide()">إلغاء</button>
+              </div>
+            </div>
           </div>
         </div>
         <div id="br-meter" style="display:none;">
@@ -1804,7 +1809,6 @@
 </div>
 
 <div id="wo-print" aria-hidden="true"></div>
-<div id="photo-print" aria-hidden="true"></div>
 
 <script>
 /* ============ PAGE REGISTRY ============ */
@@ -2789,7 +2793,7 @@ function rlWrite(list){
 /* ---- صفحة التسجيل: تجميع وتفريغ وتعديل ---- */
 const brFields = {gov:'gov', area:'area', sector:'sector', block:'block', building:'building', apt:'apt', name:'name', phone:'phone',
   clientAddress:'client-address', received:'received', type:'type', priority:'priority', desc:'desc',
-  code:'code', card:'card', arrival:'arrival', worker:'worker', other:'other', p1:'p1', p2:'p2', p3:'p3', meterNo:'meter-no', meterNoField:'meter-no-field', notes:'notes', action:'action', end:'end', signature:'signature'};
+  code:'code', card:'card', arrival:'arrival', worker:'worker', other:'other', p1:'p1', p2:'p2', p3:'p3', meterNo:'meter-no', meterNoField:'meter-no-field', notes:'notes', action:'action', end:'end'};
 function brCollect(){
   ['gov','area','sector','block','building','apt'].forEach(k => brPad(brEl('br-'+k)));
   brLoss();
@@ -2799,7 +2803,7 @@ function brCollect(){
   r.place = brEl('br-place').textContent === '—' ? '' : brEl('br-place').textContent;
   r.works = [...brEl('br-works').querySelectorAll('input:checked')].map(x => x.value);
   r.materials = [...brEl('br-materials').rows].map(tr => { const i = tr.querySelectorAll('input'); return {n:i[0].value.trim(), q:i[1].value}; }).filter(m => m.n || m.q);
-  r.signatureKind = (document.querySelector('input[name="br-sign-kind"]:checked') || {}).value || 'sig';
+  r.sign = brSignCur.d ? {d: brSignCur.d, m: brSignCur.m} : null;
   return r;
 }
 function brReset(){
@@ -2814,75 +2818,164 @@ function brReset(){
   brEl('br-title').textContent = 'تسجيل بلاغات';
   brEl('br-submit').textContent = 'تسجيل';
   brEl('br-cancel').style.display = 'none';
+  brSignClear();
   brToggleMeter(); brToggleOther(); brInit();
-  brSignRefresh();
 }
 function brOpenNew(){ if(brEditId) brReset(); showPage('report-entry'); }
-/* ---- توقيع العميل: رفع صورة أو رسم إلكتروني، بيتحفظ كـ base64 صغير جوه البلاغ ---- */
-function brSignRefresh(){
-  const v = brEl('br-signature').value, wrap = brEl('br-sign-wrap'), img = brEl('br-sign-thumb');
-  wrap.classList.toggle('has-sign', !!v);
-  img.src = v || '';
+/* ---- توقيع العميل: كاميرا/وسائط/رسم إلكتروني، بيتحفظ كـ base64 جوه البلاغ ---- */
+let brSignCur = {d:'', m:''};
+let brSignDrawOn = false, brSignDrawing = false, brSignStream = null;
+function brSignSet(d, m){
+  brSignCur = {d: d || '', m: d ? (m || '') : ''};
+  const img = brEl('br-sign-img'), empty = brEl('br-sign-empty');
+  if(brSignCur.d){ img.src = brSignCur.d; img.style.display = ''; empty.style.display = 'none'; }
+  else { img.removeAttribute('src'); img.style.display = 'none'; empty.style.display = ''; }
+  brEl('br-sign-b-clear').disabled = !brSignCur.d;
+  brEl('br-sign-b-cam').classList.toggle('active', brSignCur.m === 'camera');
+  brEl('br-sign-b-gal').classList.toggle('active', brSignCur.m === 'gallery');
+  brEl('br-sign-b-draw').classList.toggle('active', brSignCur.m === 'draw');
 }
-function brSignSet(dataUrl){ brEl('br-signature').value = dataUrl; brSignRefresh(); }
-function brSignClear(){ brSignSet(''); brEl('br-sign-file').value = ''; brEl('br-sign-kind-sig').checked = true; }
-function brSignShrink(img, cb){
-  const maxW = 320, maxH = 160;
-  let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-  const ratio = Math.min(1, maxW / w, maxH / h);
-  w = Math.max(1, Math.round(w * ratio)); h = Math.max(1, Math.round(h * ratio));
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-  cb(c.toDataURL('image/jpeg', 0.8));
+function brSignShrink(src, maxW, quality, photo){
+  return new Promise(resolve => {
+    const im = new Image();
+    im.onload = () => {
+      const sc = Math.min(1, maxW / im.width);
+      const w = Math.max(1, Math.round(im.width * sc)), h = Math.max(1, Math.round(im.height * sc));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d');
+      if(photo){ g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); }
+      g.drawImage(im, 0, 0, w, h);
+      resolve(cv.toDataURL(photo ? 'image/jpeg' : 'image/png', quality || 0.8));
+    };
+    im.onerror = () => resolve('');
+    im.src = src;
+  });
 }
-function brSignFileChosen(input){
-  const file = input.files && input.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const img = new Image();
-    img.onload = () => brSignShrink(img, brSignSet);
-    img.src = reader.result;
-  };
-  reader.readAsDataURL(file);
+function brSignFilePicked(input, mode){
+  const f = input.files && input.files[0];
+  input.value = '';
+  if(!f) return;
+  if(f.type && !/^image\//.test(f.type)){ alert('اختار صورة من فضلك'); return; }
+  const rd = new FileReader();
+  rd.onload = () => brSignShrink(rd.result, 800, 0.72, true).then(d => { if(d) brSignSet(d, mode); });
+  rd.onerror = () => alert('مش قادر أقرأ الصورة');
+  rd.readAsDataURL(f);
 }
-function brSignOpenPad(){
-  const modal = document.createElement('div');
-  modal.className = 'br-sign-modal';
-  modal.innerHTML = `<div class="box">
-    <div style="font-weight:700;margin-bottom:8px;">ارسم توقيع العميل</div>
-    <canvas id="br-sign-canvas" width="320" height="160"></canvas>
-    <div class="acts">
-      <button type="button" class="btn btn-ghost" id="br-sign-pad-clear">مسح</button>
-      <button type="button" class="btn btn-ghost" id="br-sign-pad-cancel">إلغاء</button>
-      <button type="button" class="btn btn-primary" id="br-sign-pad-save">حفظ التوقيع</button>
-    </div></div>`;
-  document.body.appendChild(modal);
-  const canvas = modal.querySelector('#br-sign-canvas'), ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = '#111'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  let drawing = false, drawn = false, last = null;
-  const pos = e => { const r = canvas.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
-  const start = e => { drawing = true; last = pos(e); canvas.setPointerCapture(e.pointerId); };
-  const move = e => {
-    if(!drawing) return;
-    const p = pos(e);
-    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
-    last = p; drawn = true;
-  };
-  const end = () => { drawing = false; };
-  canvas.addEventListener('pointerdown', start);
-  canvas.addEventListener('pointermove', move);
-  canvas.addEventListener('pointerup', end);
-  canvas.addEventListener('pointerleave', end);
-  const close = () => modal.remove();
-  modal.querySelector('#br-sign-pad-clear').onclick = () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); drawn = false; };
-  modal.querySelector('#br-sign-pad-cancel').onclick = close;
-  modal.querySelector('#br-sign-pad-save').onclick = () => {
-    if(!drawn){ alert('ارسم التوقيع الأول'); return; }
-    brSignSet(canvas.toDataURL('image/png'));
-    close();
-  };
+function brSignGallery(){ brEl('br-sign-file').click(); }
+function brSignCamera(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ brEl('br-sign-cam-file').click(); return; }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:960}}, audio:false})
+    .then(stream => {
+      brSignStream = stream;
+      const ov = document.createElement('div');
+      ov.className = 'br-cam';
+      ov.innerHTML = `<div class="br-cam-box">
+          <div class="br-cam-title">توقيع العميل — كاميرا</div>
+          <video id="br-cam-video" playsinline autoplay muted></video>
+          <div class="br-cam-foot">
+            <button type="button" class="btn btn-ghost" onclick="brSignCamClose()">إغلاق</button>
+            <button type="button" class="btn btn-primary" onclick="brSignCamShot()">📸 التقاط</button>
+          </div>
+        </div>`;
+      document.body.appendChild(ov);
+      const v = ov.querySelector('video');
+      v.srcObject = stream;
+      const p = v.play(); if(p && p.catch) p.catch(() => {});
+    })
+    .catch(e => {
+      const why = e && e.name === 'NotAllowedError' ? 'محتاج إذن الكاميرا من المتصفح' : 'مفيش كاميرا متاحة';
+      alert(`مش قادر أفتح الكاميرا (${why}).\nهفتح اختيار صورة من الجهاز بدالها.`);
+      brEl('br-sign-cam-file').click();
+    });
+}
+function brSignCamClose(){
+  const ov = document.querySelector('.br-cam');
+  if(ov) ov.remove();
+  if(brSignStream){ brSignStream.getTracks().forEach(t => t.stop()); brSignStream = null; }
+}
+function brSignCamShot(){
+  const v = document.getElementById('br-cam-video');
+  if(!v || !v.videoWidth) return;
+  const w = 800, h = Math.max(1, Math.round(v.videoHeight * (w / v.videoWidth)));
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  cv.getContext('2d').drawImage(v, 0, 0, w, h);
+  brSignSet(cv.toDataURL('image/jpeg', 0.75), 'camera');
+  brSignCamClose();
+}
+function brSignCanvasCtx(){
+  const g = brEl('br-sign-canvas').getContext('2d');
+  g.lineWidth = 3.2; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#0b2b3c';
+  return g;
+}
+function brSignClearDraw(){
+  const cv = brEl('br-sign-canvas');
+  const g = cv.getContext('2d');
+  g.clearRect(0, 0, cv.width, cv.height);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+}
+function brSignDraw(){
+  brSignDrawOn = true;
+  brEl('br-sign-draw-wrap').style.display = '';
+  brSignClearDraw();
+  brEl('br-sign-b-draw').classList.add('active');
+  brEl('br-sign-draw-wrap').scrollIntoView({block:'center'});
+}
+function brSignDrawHide(){
+  brSignDrawOn = false;
+  brSignDrawing = false;
+  brEl('br-sign-draw-wrap').style.display = 'none';
+  brEl('br-sign-b-draw').classList.toggle('active', brSignCur.m === 'draw');
+}
+function brSignPos(e){
+  const cv = brEl('br-sign-canvas'), r = cv.getBoundingClientRect();
+  return {x:(e.clientX - r.left) * cv.width / r.width, y:(e.clientY - r.top) * cv.height / r.height};
+}
+function brSignDown(e){
+  if(!brSignDrawOn) return;
+  e.preventDefault();
+  brSignDrawing = true;
+  const p = brSignPos(e), g = brSignCanvasCtx();
+  g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + .1, p.y); g.stroke();
+  try{ brEl('br-sign-canvas').setPointerCapture(e.pointerId); }catch(_){}
+}
+function brSignMove(e){
+  if(!brSignDrawing) return;
+  e.preventDefault();
+  const p = brSignPos(e), g = brSignCanvasCtx();
+  g.lineTo(p.x, p.y); g.stroke();
+}
+function brSignUp(e){
+  if(!brSignDrawing) return;
+  brSignDrawing = false;
+  try{ brEl('br-sign-canvas').releasePointerCapture(e.pointerId); }catch(_){}
+}
+function brSignSaveDraw(){
+  const cv = brEl('br-sign-canvas');
+  const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+  let ink = false;
+  for(let i = 0; i < d.length; i += 4){ if(d[i] < 200 || d[i+1] < 200 || d[i+2] < 200){ ink = true; break; } }
+  if(!ink){ alert('ارسم التوقيع الأول'); return; }
+  brSignSet(cv.toDataURL('image/png'), 'draw');
+  brSignDrawHide();
+}
+function brSignClear(){
+  brSignSet('', '');
+  brSignDrawHide();
+  brSignClearDraw();
+}
+let brSignReady = false;
+function brSignInit(){
+  if(brSignReady) return;
+  brSignReady = true;
+  const cv = brEl('br-sign-canvas');
+  cv.addEventListener('pointerdown', brSignDown);
+  cv.addEventListener('pointermove', brSignMove);
+  cv.addEventListener('pointerup', brSignUp);
+  cv.addEventListener('pointercancel', brSignUp);
+  brEl('br-sign-file').addEventListener('change', () => brSignFilePicked(brEl('br-sign-file'), 'gallery'));
+  brEl('br-sign-cam-file').addEventListener('change', () => brSignFilePicked(brEl('br-sign-cam-file'), 'camera'));
+  brSignClearDraw();
+  brSignSet('', '');
 }
 function brDirty(){
   return [...brEl('br-form').querySelectorAll('input:not([type=checkbox]), select, textarea')].some(x => x.value !== '') || !!brEl('br-works').querySelector('input:checked');
@@ -2898,8 +2991,9 @@ function rlEdit(id){
   brEl('br-other-wrap').style.display = brEl('br-other-chk').checked ? 'block' : 'none';
   brEl('br-meter').style.display = r.type === brCodedType ? 'block' : 'none';
   brAuto = {crn:r.crn, data:null};   /* التعديل بيعرض البيانات المحفوظة زي ما هي */
-  document.querySelectorAll('input[name="br-sign-kind"]').forEach(c => c.checked = c.value === (r.signatureKind || 'sig'));
-  brShowMeaning(); brRefresh(); brLoss(); brToggleLeak(); brSignRefresh();
+  brSignSet(r.sign && r.sign.d ? r.sign.d : '', r.sign ? r.sign.m : '');
+  brSignDrawHide();
+  brShowMeaning(); brRefresh(); brLoss(); brToggleLeak();
   brEl('br-materials').innerHTML = '';
   for(let i = 0; i < Math.max(3, r.materials.length); i++){
     brAddMaterial();
@@ -2967,7 +3061,6 @@ function rlRender(){
         <td class="rl-acts">
           <button aria-label="تعديل البلاغ ${id}" onclick="rlEdit(this.closest('tr').dataset.id)">تعديل</button>
           <button aria-label="طباعة البلاغ ${id}" onclick="woPrint(this.closest('tr').dataset.id)">طباعة</button>
-          ${r.signature && r.signatureKind === 'photo' ? `<button aria-label="طباعة الصورة المرفقة بالبلاغ ${id}" onclick="photoPrint(this.closest('tr').dataset.id)">طباعة الصورة</button>` : ''}
         </td></tr>`; }).join('')}</tbody>
     </table></div>`;
 }
@@ -2981,7 +3074,7 @@ const rlColumns = [
   ['الضغط الابتدائي (مللي بار)', r=>rlNum(r.p1)], ['الضغط بعد دقيقتين (مللي بار)', r=>rlNum(r.p2)], ['الفقد في الضغط (مللي بار)', r=>rlNum(r.p3)],
   ['الخامات والكمية', r=>r.materials.map(m => m.q ? `${m.n} × ${m.q}` : m.n).join('، ')], ['رقم العداد على السيستم', r=>r.meterNo], ['رقم العداد في الطبيعة', r=>r.meterNoField],
   ['ملاحظات', r=>r.notes], ['الإجراء المتخذ', r=>r.action], ['وقت انتهاء البلاغ', r=>rlDateTime(r.end)],
-  ['نوع الصورة المرفقة', r=> !r.signature ? '' : (r.signatureKind === 'photo' ? 'صورة مرفقة' : 'توقيع العميل')], ['بيان تجريبي', r=>r.sample ? 'نعم' : ''],
+  ['توقيع العميل', r=>r.sign && r.sign.d ? 'نعم' : ''], ['بيان تجريبي', r=>r.sample ? 'نعم' : ''],
 ];
 function rlNum(v){ return v === '' || v == null || isNaN(v) ? '' : Number(v); }
 function rlExport(){
@@ -3017,6 +3110,16 @@ function woHtml(r){
   }
   const meaning = r.code ? `كود خطأ العداد: ${r.code}${brCodeMeaning[r.code] && brCodeMeaning[r.code] !== r.code ? ' — ' + brCodeMeaning[r.code] : ''}` : '';
   const sign = title => `<div><b>${title} :</b>${line('الاسم','')}${line('التوقيع','')}${line('التاريخ','')}</div>`;
+  const clientSign = r.sign && r.sign.d && r.sign.m === 'draw'
+    ? `<div class="wo-client-sign"><b>توقيع العميل :</b><img src="${r.sign.d}"></div>`
+    : `<div class="wo-client-sign">${line('توقيع العميل','')}</div>`;
+  const attach = r.sign && r.sign.d && r.sign.m !== 'draw'
+    ? `<div class="wo-attach">
+        <div class="wo-attach-head">صورة مرفقة ببلاغ رقم ${rlEsc(r.id)}</div>
+        <div class="wo-attach-box"><img src="${r.sign.d}"></div>
+        <div class="wo-attach-meta">اسم العميل : ${rlEsc(r.name)}</div>
+      </div>`
+    : '';
   return `<div class="wo">
     <div class="wo-head">
       <div class="wo-co"><div>الشركة الحديثة للغاز الطبيعى</div><div>الإدارة العامة للعمليات والطوارئ</div></div>
@@ -3043,7 +3146,7 @@ function woHtml(r){
           <div class="wo-other wo-chk"><i>${r.works.includes('أعمال أخرى') ? '✓' : ''}</i><div class="wo-line" style="flex:1"><b>أعمال أخرى :</b><span>${rlEsc(r.other)}</span></div></div></div></td></tr>
     </table>
     <div class="wo-box"><div class="wo-lines">${rlEsc([r.desc, meaning].filter(Boolean).join('\n'))}</div></div>
-    <div class="wo-cust-sign">${r.signature && r.signatureKind !== 'photo' ? `<div class="wo-line"><b>توقيع العميل :</b><img class="wo-sign-img" src="${r.signature}"></div>` : line('توقيع العميل','')}</div>
+    ${clientSign}
     <table style="margin-top:2mm">
       <colgroup><col style="width:18%"><col style="width:12%"><col style="width:22%"><col style="width:9%"><col style="width:23%"><col style="width:16%"></colgroup>
       <tr style="height:8mm"><th>اختبار الصلاحية</th><th>الضغط</th><th>الخامات المستخدمة</th><th>الكمية</th><th>رقم العداد على السيستم</th><td>${rlEsc(r.meterNo)}</td></tr>
@@ -3054,7 +3157,7 @@ function woHtml(r){
     <div class="wo-notes"><div class="wo-lines">${rlEsc(r.notes)}</div></div>
     <div class="wo-sign">${sign('مشرف الطوارئ')}${sign('مهندس الطوارئ')}</div>
     <div class="wo-foot"><div>رقم الاصدار : ١</div><div style="text-align:center">تاريخ الاصدار : ٢٠٢٢/٨</div><div></div></div>
-  </div>`;
+  </div>${attach}`;
 }
 const woWorks = ['معالجة تسريب غاز','معالجة ضعف أو زيادة أو انقطاع الضغط','تأمين بلاغ حادث كسر بالتركيبات الخارجي','تأمين بلاغ حادث كسر بالشبكات الأرضية','تأمين حالات الكوارث (انفجار - حريق - انهيار - سيول)','تأمين أجهزة','متابعة طارئة للمرافق','عدم اختصاص / اشتباه تسريب'];
 let woOldTitle = null;
@@ -3076,16 +3179,28 @@ function woBuild(id){
 }
 function woPrint(id){
   if(!woBuild(id)) return;
-  const img = brEl('wo-print').querySelector('img');
-  img.decode().catch(() => {}).then(() => window.print());
+  const imgs = [...brEl('wo-print').querySelectorAll('img')];
+  Promise.all(imgs.map(img => img.decode().catch(() => {}))).then(() => window.print());
 }
 window.addEventListener('afterprint', () => {
   document.body.classList.remove('wo-printing');
   if(woOldTitle !== null){ document.title = woOldTitle; woOldTitle = null; }
-  document.body.classList.remove('photo-printing');
-  if(photoOldTitle !== null){ document.title = photoOldTitle; photoOldTitle = null; }
   document.querySelectorAll('.cr-report-fit').forEach(el => { el.style.zoom = ''; el.classList.remove('cr-report-fit'); });
 });
+/* ---- تحديد اتجاه الصفحة وقت الطباعة ديناميكيًا (بدل @page المسمّاة) ---- */
+var printPageEl = null, printPageMode = '';
+function setPrintPage(mode){
+  if(!printPageEl){ printPageEl = document.createElement('style'); document.head.appendChild(printPageEl); }
+  if(mode === printPageMode) return;
+  printPageMode = mode;
+  printPageEl.textContent = mode === 'landscape' ? '@page { size: A4 landscape; margin: 10mm; }'
+    : mode === 'portrait' ? '@page { size: A4 portrait; margin: 8mm 10mm; }' : '';
+}
+function printPageNow(){
+  return document.body.classList.contains('wo-printing') ? 'portrait'
+    : (currentPage === 'card-report' || currentPage === 'type-report') ? 'landscape' : '';
+}
+window.addEventListener('beforeprint', () => setPrintPage(printPageNow()));
 /* بتصغّر محتوى تقرير عدادات مسبق الدفع / أنواع البلاغات عشان يفضل صفحة A4 واحدة بالعرض لو الصفوف كتّرت */
 function printReportFit(id){
   const el = brEl(id);
@@ -3102,18 +3217,6 @@ function printReportFit(id){
     }
     window.print();
   });
-}
-/* ---- طباعة الصورة المرفقة (لو مش توقيع) في ورقة منفصلة لوحدها ---- */
-let photoOldTitle = null;
-function photoPrint(id){
-  const r = brReports().find(x => x.id === id);
-  if(!r || !r.signature || r.signatureKind !== 'photo') return;
-  brEl('photo-print').innerHTML = `<div class="ph"><h2>صورة مرفقة ببلاغ رقم ${rlEsc(r.id)}</h2><img src="${r.signature}"></div>`;
-  if(photoOldTitle === null) photoOldTitle = document.title;
-  document.title = `صورة مرفقة - ${r.id}`;
-  document.body.classList.add('photo-printing');
-  const img = brEl('photo-print').querySelector('img');
-  img.decode().catch(() => {}).then(() => window.print());
 }
 
 /* ============ تقرير عدادات مسبق الدفع (بيانات توضيحية) ============ */
@@ -3395,6 +3498,7 @@ function trInit(){
   trFillAreas();
 }
 trInit();
+brSignInit();
 
 showPage('home');
 document.querySelector('.nav-head[data-group="home"]').classList.add('active');

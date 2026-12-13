@@ -768,6 +768,7 @@
   #wo-print .wo-chk i { flex-shrink: 0; width: 7mm; height: 4.5mm; border: 1.2px solid #000; border-radius: 1.2mm; font-style: normal; font-weight: 700; line-height: 4mm; text-align: center; }
   #wo-print .wo-prio .wo-chk { justify-content: flex-start; margin: 3.5mm 0; }
   #wo-print .wo-prio .wo-chk i { width: 8mm; height: 8mm; line-height: 7.5mm; }
+  #wo-print .wo-sub { font-size: 8pt; font-weight: 400; margin-top: .5mm; }
   #wo-print .wo-other { grid-column: 1 / -1; }
   #wo-print .wo-lines { min-height: 21mm; padding: 0 2mm; text-align: right; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 7mm; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(7mm - 1px), #777 calc(7mm - 1px), #777 7mm); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #wo-print .wo-box { border: 1px solid #000; border-top: none; }
@@ -3104,9 +3105,11 @@ function woHtml(r){
   let test = '';
   for(let i = 0; i < rowsN; i++){
     const head = ['الضغط الابتدائى','الضغط بعد دقيقتين','الفقد فى الضغط'][i] || '';
-    const sign = ['توقيع الفنى القائم بالعمل','توقيع رئيس الوردية'][i] || '';
+    const sign = ['توقيع الفنى القائم بالعمل','توقيع رئيس الوردية'][i-1] || '';
+    const signLabel = i === 0 ? 'رقم العداد فى الطبيعة' : sign;
+    const signVal = i === 0 ? rlEsc(r.meterNoField) : '';
     const m = mats[i] || {n:'', q:''};
-    test += `<tr style="height:8mm"><th>${head}</th><td>${i < 3 ? bar(r['p'+(i+1)]) : ''}</td><td>${rlEsc(m.n)}</td><td>${rlEsc(m.q)}</td><th>${sign}</th><td></td></tr>`;
+    test += `<tr style="height:8mm"><th>${head}</th><td>${i < 3 ? bar(r['p'+(i+1)]) : ''}</td><td>${rlEsc(m.n)}</td><td>${rlEsc(m.q)}</td><th>${signLabel}</th><td>${signVal}</td></tr>`;
   }
   const meaning = r.code ? `كود خطأ العداد: ${r.code}${brCodeMeaning[r.code] && brCodeMeaning[r.code] !== r.code ? ' — ' + brCodeMeaning[r.code] : ''}` : '';
   const sign = title => `<div><b>${title} :</b>${line('الاسم','')}${line('التوقيع','')}${line('التاريخ','')}</div>`;
@@ -3150,7 +3153,6 @@ function woHtml(r){
     <table style="margin-top:2mm">
       <colgroup><col style="width:18%"><col style="width:12%"><col style="width:22%"><col style="width:9%"><col style="width:23%"><col style="width:16%"></colgroup>
       <tr style="height:8mm"><th>اختبار الصلاحية</th><th>الضغط</th><th>الخامات المستخدمة</th><th>الكمية</th><th>رقم العداد على السيستم</th><td>${rlEsc(r.meterNo)}</td></tr>
-      <tr style="height:8mm"><td colspan="4"></td><th>رقم العداد في الطبيعة</th><td>${rlEsc(r.meterNoField)}</td></tr>
       ${test}
     </table>
     <div class="wo-sec">ملاحظات</div>
